@@ -62,6 +62,13 @@
 					"en": "The Git graph lists commits by date across branches, so a recent branch tip such as develop is no longer pushed far down below the long history of another branch. The checked-out branch keeps the first lane, and newer branches open to its right instead of pushing it aside.",
 					"fr": "Le graphe Git classe les commits par date, toutes branches confondues : le dernier commit d'une branche récente comme develop n'est plus relégué loin sous le long historique d'une autre branche. La branche checkout garde la première lane, et les branches plus récentes s'ouvrent à sa droite au lieu de la repousser."
 				}
+			},
+			{
+				"kind": "added",
+				"text": {
+					"en": "Right-clicking a branch label in the Git graph offers to check it out, on the main repository of a project. A remote branch is checked out under its local name, and uncommitted changes or a branch already open in an instance are handled as in the branch switcher.",
+					"fr": "Un clic droit sur l'étiquette d'une branche dans le graphe Git propose de basculer dessus, sur le dépôt principal d'un projet. Une branche distante est récupérée sous son nom local, et des modifications en cours ou une branche déjà ouverte dans une instance sont gérées comme dans le sélecteur de branche."
+				}
 			}
 		]
 	},
