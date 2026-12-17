@@ -118,6 +118,13 @@
 					"en": "The mouse wheel scrolls the Git graph again with the pointer over the branch lanes, a commit message or its labels, where it used to do nothing.",
 					"fr": "La molette fait de nouveau défiler le graphe Git avec le pointeur au-dessus des branches, d'un message de commit ou de ses étiquettes, où elle ne faisait plus rien."
 				}
+			},
+			{
+				"kind": "changed",
+				"text": {
+					"en": "The French interface says cherry-pick, the term git and developers use, instead of « picorer ».",
+					"fr": "L'interface en français dit cherry-pick, le terme de git et des développeurs, au lieu de « picorer »."
+				}
 			}
 		]
 	},
