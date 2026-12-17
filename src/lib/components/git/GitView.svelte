@@ -983,6 +983,12 @@
   /** A rename or a delete asked for from a graph chip, handed to the branch list to open. */
   let branchRequest: BranchRequest | null = null;
 
+  /** The graph reads its hidden branches when it loads, so a change reloads it from the top. */
+  function setGraphHiddenRefs(refs: string[]) {
+    updateProjectViewState({ gitGraphHiddenRefs: refs });
+    void refreshGraph();
+  }
+
   function openBranchAction(request: BranchRequest) {
     branchRequest = request;
     setLeftTab('branch');
@@ -1963,6 +1969,8 @@
         commits={state.graph}
         stashes={state.graphStashes}
         localBranches={state.branches}
+        remoteBranches={state.remoteBranches}
+        hiddenRefs={$currentProjectViewState.gitGraphHiddenRefs}
         currentBranch={state.currentBranch}
         canCheckout={!!instance && isBaseInstance(instance.id)}
         instances={projectInstances}
@@ -1978,6 +1986,7 @@
         on:selectStash={(e) => openStashFromGraph(e.detail)}
         on:branchAction={(e) => openBranchAction(e.detail)}
         on:checkout={(e) => checkoutFlow.checkout(e.detail)}
+        on:hiddenRefsChange={(e) => setGraphHiddenRefs(e.detail)}
         on:refresh={() => refreshGraph()}
         on:commitAction={handleCommitAction}
       />
