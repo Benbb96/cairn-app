@@ -55,6 +55,13 @@
 					"en": "A Containers section on the home screen lists the machine's Docker containers, grouped by Compose project with the folder each was started from: state, health, exit code, published ports that open in the browser, and since when. The list filters on names, images and folders, sorts by name or by uptime in either direction, and shows stopped containers on demand. A missing, stopped or forbidden Docker is explained.",
 					"fr": "Une section Containers sur l'écran d'accueil liste les containers Docker de la machine, regroupés par projet Compose avec le dossier d'où chacun a été lancé : état, santé, code de sortie, ports publiés qui s'ouvrent dans le navigateur, et depuis quand. La liste se filtre par nom, image ou dossier, se trie par nom ou par ancienneté dans un sens ou dans l'autre, et montre les containers arrêtés à la demande. Un Docker absent, arrêté ou inaccessible est expliqué."
 				}
+			},
+			{
+				"kind": "fixed",
+				"text": {
+					"en": "The Git graph lists commits by date across branches, so a recent branch tip such as develop is no longer pushed far down below the long history of another branch. The checked-out branch keeps the first lane, and newer branches open to its right instead of pushing it aside.",
+					"fr": "Le graphe Git classe les commits par date, toutes branches confondues : le dernier commit d'une branche récente comme develop n'est plus relégué loin sous le long historique d'une autre branche. La branche checkout garde la première lane, et les branches plus récentes s'ouvrent à sa droite au lieu de la repousser."
+				}
 			}
 		]
 	},
