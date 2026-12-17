@@ -83,6 +83,13 @@
 					"en": "Scrolling down the Git graph after leaving it for another tab and coming back loads the older commits again, instead of stopping as if the history had ended until the graph was refreshed.",
 					"fr": "Faire défiler le graphe Git après l'avoir quitté pour un autre onglet puis y être revenu charge de nouveau les commits plus anciens, au lieu de s'arrêter comme si l'historique était terminé jusqu'à une actualisation du graphe."
 				}
+			},
+			{
+				"kind": "fixed",
+				"text": {
+					"en": "Creating a tag whose name is already taken says so, instead of showing “[object Object]”.",
+					"fr": "Créer un tag dont le nom est déjà pris l'indique clairement, au lieu d'afficher « [object Object] »."
+				}
 			}
 		]
 	},
