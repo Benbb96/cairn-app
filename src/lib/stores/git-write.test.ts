@@ -583,7 +583,7 @@ describe("loadMoreGraph", () => {
 		expect(get(git).graphPaging).toBe("idle");
 		service.getGraph.mockResolvedValue(page("c"));
 		await loadMoreGraph();
-		expect(service.getGraph).toHaveBeenLastCalledWith(WORKTREE, 20, 40);
+		expect(service.getGraph).toHaveBeenLastCalledWith(WORKTREE, 20, 40, []);
 		expect(get(git).graph).toHaveLength(60);
 	});
 

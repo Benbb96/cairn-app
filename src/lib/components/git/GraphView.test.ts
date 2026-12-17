@@ -717,8 +717,8 @@ describe("the branch chip menu", () => {
 		rightClick(chipsOf(0)[0]);
 		await tick();
 		expect(document.querySelector(".commit-menu")).toBeNull();
-		expect(menuItems()).toHaveLength(4);
-		await userEvent.click(menuItems()[3]);
+		expect(menuItems()).toHaveLength(5);
+		await userEvent.click(menuItems()[4]);
 		expect(branchAction).toHaveBeenCalledWith({
 			action: "delete",
 			branch: "feat/x",
@@ -732,7 +732,11 @@ describe("the branch chip menu", () => {
 		});
 		rightClick(chipsOf(0)[0]);
 		await tick();
-		await userEvent.click(menuItems()[1]);
+		await userEvent.click(
+			menuItems().find((b) =>
+				b.textContent?.includes("Update from"),
+			) as HTMLElement,
+		);
 		expect(fastForward).toHaveBeenCalledWith("develop");
 	});
 
@@ -802,7 +806,7 @@ describe("the branch chip menu", () => {
 			});
 			rightClick(chipsOf(0)[0]);
 			await tick();
-			expect(menuItems()).toHaveLength(5);
+			expect(menuItems()).toHaveLength(6);
 			await userEvent.click(menuItems()[0]);
 			expect(checkout).toHaveBeenCalledWith("feat/x");
 			expect(document.querySelector(".chip-menu")).toBeNull();
@@ -839,7 +843,7 @@ describe("the branch chip menu", () => {
 			});
 			rightClick(chipsOf(0)[0]);
 			await tick();
-			expect(menuItems()).toHaveLength(4);
+			expect(menuItems()).toHaveLength(5);
 		});
 	});
 
