@@ -125,6 +125,13 @@
 					"en": "The French interface says cherry-pick, the term git and developers use, instead of « picorer ».",
 					"fr": "L'interface en français dit cherry-pick, le terme de git et des développeurs, au lieu de « picorer »."
 				}
+			},
+			{
+				"kind": "fixed",
+				"text": {
+					"en": "Deleting a branch from its label in the Git graph asks for confirmation over the graph, instead of switching to the Branches tab.",
+					"fr": "Supprimer une branche depuis son étiquette dans le graph Git demande confirmation par-dessus le graph, au lieu de basculer sur l'onglet Branches."
+				}
 			}
 		]
 	},
