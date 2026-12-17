@@ -139,6 +139,13 @@
 					"en": "Update a branch you have not checked out from its remote, from its label in the Git graph or from the branch list. Cairn fetches it and fast-forwards it, and refuses when the branch has commits of its own.",
 					"fr": "Mettez à jour depuis son distant une branche sur laquelle vous n'avez pas fait de checkout, depuis son étiquette dans le graph Git ou depuis la liste des branches. Cairn la fetch et la fait avancer en fast-forward, et refuse si la branche porte ses propres commits."
 				}
+			},
+			{
+				"kind": "added",
+				"text": {
+					"en": "Cairn's own log (cairn.log, in the logs folder of its data directory) also records native crashes (SIGSEGV, SIGBUS, SIGILL, SIGFPE) with the faulting address and, on Linux, every five minutes the memory and CPU used by Cairn and the processes it started, the heaviest by name, along with the memory the system has left, so a window that vanishes under memory pressure leaves its trend behind.",
+					"fr": "Le journal de Cairn (cairn.log, dans le dossier logs de son répertoire de données) consigne aussi les plantages natifs (SIGSEGV, SIGBUS, SIGILL, SIGFPE) avec l'adresse fautive et, sous Linux, toutes les cinq minutes, la mémoire et le CPU utilisés par Cairn et les processus qu'il a lancés, les plus lourds par leur nom, ainsi que la mémoire qu'il reste au système, pour qu'une fenêtre qui disparaît faute de mémoire laisse sa courbe derrière elle."
+				}
 			}
 		]
 	},
