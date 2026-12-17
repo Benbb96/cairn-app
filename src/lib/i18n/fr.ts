@@ -1994,6 +1994,7 @@ export const fr = {
 			mergeIntoCurrent: "Fusionner dans la branche courante",
 			copyName: "Copier le nom",
 			checkout: "Basculer sur cette branche",
+			fastForward: "Mettre à jour depuis le distant",
 		},
 		remotes: {
 			title: "Distants",
@@ -2341,6 +2342,14 @@ export const fr = {
 				branch_not_merged: {
 					title: "Branche non entièrement fusionnée",
 					hint: "Cette branche porte des commits qui n'existent nulle part ailleurs. La supprimer les perdrait.",
+				},
+				branch_diverged: {
+					title: "La branche a divergé du distant",
+					hint: "Elle porte des commits absents du distant, un fast-forward est impossible. Faites un checkout pour merger ou rebaser.",
+				},
+				branch_no_tracking: {
+					title: "La branche ne suit aucune branche distante",
+					hint: "Il n'y a rien depuis quoi la mettre à jour. Poussez-la d'abord avec un upstream.",
 				},
 				ref_not_found: {
 					title: "Référence introuvable",

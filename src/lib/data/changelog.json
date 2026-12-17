@@ -132,6 +132,13 @@
 					"en": "Deleting a branch from its label in the Git graph asks for confirmation over the graph, instead of switching to the Branches tab.",
 					"fr": "Supprimer une branche depuis son étiquette dans le graph Git demande confirmation par-dessus le graph, au lieu de basculer sur l'onglet Branches."
 				}
+			},
+			{
+				"kind": "added",
+				"text": {
+					"en": "Update a branch you have not checked out from its remote, from its label in the Git graph or from the branch list. Cairn fetches it and fast-forwards it, and refuses when the branch has commits of its own.",
+					"fr": "Mettez à jour depuis son distant une branche sur laquelle vous n'avez pas fait de checkout, depuis son étiquette dans le graph Git ou depuis la liste des branches. Cairn la fetch et la fait avancer en fast-forward, et refuse si la branche porte ses propres commits."
+				}
 			}
 		]
 	},

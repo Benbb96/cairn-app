@@ -107,6 +107,8 @@ export const GIT_ERROR_CODES = [
 	"branch_in_use",
 	"branch_not_merged",
 	"tag_exists",
+	"branch_diverged",
+	"branch_no_tracking",
 	"ref_not_found",
 	"no_disk_space",
 	"invalid_ref",
@@ -566,6 +568,14 @@ export async function deleteBranch(
 }
 
 /** Deletes a branch on the remote, leaving the local one alone. */
+/** Fast-forwards a branch that is not checked out to its upstream. */
+export async function fastForwardBranch(
+	worktreePath: string,
+	branchName: string,
+): Promise<void> {
+	return invoke("git_fast_forward_branch", { worktreePath, branchName });
+}
+
 export async function deleteRemoteBranch(
 	worktreePath: string,
 	remote: string,

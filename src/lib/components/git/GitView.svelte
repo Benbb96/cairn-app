@@ -77,7 +77,7 @@
   import { activeInstance, instances, isBaseInstance } from '#lib/stores/instance';
   import { openUrl } from '#lib/services/opener-service';
   import { capabilities } from '#lib/stores/integrations';
-  import { getRemoteUrl, reportGitError } from '#lib/stores/git';
+  import { getRemoteUrl, reportGitError, fastForwardBranch } from '#lib/stores/git';
   import type { WebLinkTarget } from '#lib/types/integrations';
   import { forgeLabel, forgeLink } from '#lib/utils/integrations/links';
   import { activateInstance, projects, setGitProfile } from '#lib/stores/project';
@@ -2022,6 +2022,7 @@
         on:hiddenRefsChange={(e) => setGraphHiddenRefs(e.detail)}
         on:railWidthChange={(e) => updateProjectViewState({ gitGraphRailWidth: e.detail })}
         on:merge={(e) => runMerge(e.detail)}
+        on:fastForward={(e) => fastForwardBranch(e.detail).catch(() => {})}
         on:refresh={() => refreshGraph()}
         on:commitAction={handleCommitAction}
       />

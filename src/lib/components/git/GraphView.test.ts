@@ -38,6 +38,7 @@ function mount(props: Record<string, unknown> = {}) {
 		checkout: vi.fn(),
 		merge: vi.fn(),
 		commitAction: vi.fn(),
+		fastForward: vi.fn(),
 		switchInstance: vi.fn(),
 		createInstanceFromRef: vi.fn(),
 		loadMore: vi.fn(),
@@ -722,6 +723,31 @@ describe("the branch chip menu", () => {
 			action: "delete",
 			branch: "feat/x",
 		});
+	});
+
+	it("updates a branch that is not checked out from its remote", async () => {
+		const { fastForward } = mount({
+			commits: [commit("a", [], { refs: ["develop"] })],
+			localBranches: ["develop"],
+		});
+		rightClick(chipsOf(0)[0]);
+		await tick();
+		await userEvent.click(menuItems()[1]);
+		expect(fastForward).toHaveBeenCalledWith("develop");
+	});
+
+	/** The checked-out branch is updated with a pull, from the branch bar. */
+	it("offers no update on the checked-out branch", async () => {
+		mount({
+			commits: [commit("a", [], { refs: ["HEAD -> main"] })],
+			localBranches: ["main"],
+		});
+		rightClick(chipsOf(0)[0]);
+		await tick();
+		expect(menuItems()).toHaveLength(3);
+		expect(
+			menuItems().some((b) => b.textContent?.includes("Update from")),
+		).toBe(false);
 	});
 
 	/** A remote-tracking ref has no local name to change. */
