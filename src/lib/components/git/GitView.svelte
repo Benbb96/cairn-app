@@ -1971,6 +1971,7 @@
         localBranches={state.branches}
         remoteBranches={state.remoteBranches}
         hiddenRefs={$currentProjectViewState.gitGraphHiddenRefs}
+        railWidth={$currentProjectViewState.gitGraphRailWidth}
         currentBranch={state.currentBranch}
         canCheckout={!!instance && isBaseInstance(instance.id)}
         instances={projectInstances}
@@ -1987,6 +1988,7 @@
         on:branchAction={(e) => openBranchAction(e.detail)}
         on:checkout={(e) => checkoutFlow.checkout(e.detail)}
         on:hiddenRefsChange={(e) => setGraphHiddenRefs(e.detail)}
+        on:railWidthChange={(e) => updateProjectViewState({ gitGraphRailWidth: e.detail })}
         on:refresh={() => refreshGraph()}
         on:commitAction={handleCommitAction}
       />

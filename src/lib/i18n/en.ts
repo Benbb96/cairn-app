@@ -1932,6 +1932,8 @@ export const en = {
 			alwaysShown: "Checked out: always shown",
 			empty: "No branch",
 		},
+		graphRailResize:
+			"Drag to widen the graph, double-click for the default width. Shift + wheel scrolls it sideways.",
 		branchList: {
 			create: "Create branch",
 			createFrom: "Create from",

@@ -39,6 +39,9 @@ pub struct ProjectUiState {
     /// Full ref names the user took out of the commit graph; every branch shows by default.
     #[serde(rename = "gitGraphHiddenRefs", default)]
     pub git_graph_hidden_refs: Vec<String>,
+    /// Width the commit graph's rail column was dragged to; 0 for the default.
+    #[serde(rename = "gitGraphRailWidth", default)]
+    pub git_graph_rail_width: u32,
     #[serde(rename = "referencesPanelOpen", default)]
     pub references_panel_open: bool,
     #[serde(rename = "referencesQuery", default)]
@@ -59,6 +62,7 @@ impl Default for ProjectUiState {
             git_log_search: String::new(),
             git_staged_search: String::new(),
             git_graph_hidden_refs: Vec::new(),
+            git_graph_rail_width: 0,
             references_panel_open: false,
             references_query: String::new(),
         }
@@ -189,6 +193,7 @@ mod tests {
             last_cli: "claude-code".to_string(),
             references_query: r#"{"symbol":"foo"}"#.to_string(),
             git_graph_hidden_refs: vec!["refs/remotes/origin/old".to_string()],
+            git_graph_rail_width: 320,
             ..Default::default()
         };
 
@@ -201,6 +206,7 @@ mod tests {
         assert_eq!(back.last_cli, "claude-code");
         assert_eq!(back.references_query, r#"{"symbol":"foo"}"#);
         assert_eq!(back.git_graph_hidden_refs, vec!["refs/remotes/origin/old".to_string()]);
+        assert_eq!(back.git_graph_rail_width, 320);
     }
 
     #[test]

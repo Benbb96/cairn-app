@@ -1960,6 +1960,8 @@ export const fr = {
 			alwaysShown: "Branche checkout : toujours affichée",
 			empty: "Aucune branche",
 		},
+		graphRailResize:
+			"Faites glisser pour élargir le graphe, double-cliquez pour revenir à la largeur par défaut. Maj + molette le fait défiler latéralement.",
 		branchList: {
 			create: "Créer une branche",
 			createFrom: "Créer depuis",

@@ -68,13 +68,14 @@ const PERSISTED = persistedStores();
 
 /**
  * The fields a ui store owns, so a snapshot has to copy them. The git search
- * boxes and the graph's hidden branches are excluded: no store owns them, they
- * are patched directly through updateProjectViewState().
+ * boxes, the graph's hidden branches and its rail width are excluded: no store
+ * owns them, they are patched directly through updateProjectViewState().
  */
 const STORE_OWNED = TS.filter((f) => !f.startsWith("gitChangesSearch"))
 	.filter((f) => !f.startsWith("gitLogSearch"))
 	.filter((f) => !f.startsWith("gitStagedSearch"))
-	.filter((f) => !f.startsWith("gitGraphHiddenRefs"));
+	.filter((f) => !f.startsWith("gitGraphHiddenRefs"))
+	.filter((f) => !f.startsWith("gitGraphRailWidth"));
 
 describe("the four layers of a persisted view", () => {
 	it("finds all four layers", () => {

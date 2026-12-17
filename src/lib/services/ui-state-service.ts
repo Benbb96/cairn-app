@@ -25,6 +25,8 @@ export interface ProjectUiState {
 	gitStagedSearch: string;
 	/** Full ref names taken out of the commit graph; every branch shows by default. */
 	gitGraphHiddenRefs: string[];
+	/** Width the commit graph's rail column was dragged to; 0 for the default. */
+	gitGraphRailWidth: number;
 	referencesPanelOpen: boolean;
 	referencesQuery: string;
 }
