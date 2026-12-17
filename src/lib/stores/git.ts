@@ -652,7 +652,10 @@ export async function refreshGraph(): Promise<void> {
 /**
  * Appends the next graph page, skipping duplicates. A page that brings nothing
  * new ends the scroll - asking again would get the same page back - and a
- * failed one is reported instead of leaving the spinner running.
+ * failed one is reported instead of leaving the spinner running. A page that
+ * only repeats rows because a reload grew the list meanwhile (a sync started
+ * before a tab switch shrank it, say) ends nothing: the next request starts
+ * from the new length.
  */
 export async function loadMoreGraph(): Promise<void> {
 	const path = worktree() ?? get(activeProject)?.path;
@@ -663,10 +666,11 @@ export async function loadMoreGraph(): Promise<void> {
 	_git.update((s) => ({ ...s, graphPaging: "loading" }));
 	let paging: GraphPaging = "failed";
 	try {
+		const offset = state.graph.length;
 		const more = await gitService.getGraph(
 			path,
 			GRAPH_PAGE,
-			state.graph.length,
+			offset,
 			graphHiddenRefs(),
 		);
 		// The page belongs to the graph it was asked for; after a switch it
@@ -678,7 +682,9 @@ export async function loadMoreGraph(): Promise<void> {
 			return {
 				...s,
 				graph: fresh.length > 0 ? [...s.graph, ...fresh] : s.graph,
-				graphHasMore: more.length === GRAPH_PAGE && fresh.length > 0,
+				graphHasMore:
+					more.length === GRAPH_PAGE &&
+					(fresh.length > 0 || s.graph.length !== offset),
 			};
 		});
 		paging = "idle";
